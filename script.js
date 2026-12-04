@@ -15,6 +15,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initEmailCopy();
   initSmoothScroll();
   initRepoSearch();
+  initAllReposSearch();
+  initGitHubReposSync();
   initCvViewer();
 });
 
@@ -240,6 +242,9 @@ function initCardSpotlight() {
   );
 
   cards.forEach((card) => {
+    if (card.dataset.spotlightBound === 'true') return;
+    card.dataset.spotlightBound = 'true';
+
     card.addEventListener('mousemove', (e) => {
       const rect = card.getBoundingClientRect();
       const x = e.clientX - rect.left;
@@ -646,4 +651,363 @@ function initCvViewer() {
       });
     });
   });
+}
+
+/* ==========================================================================
+   13. ALL REPOSITORIES SEARCH & LIVE GITHUB API SYNC
+   Keeps displayed repository counts and catalog synced with github.com/ahmed-hannan
+   ========================================================================== */
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function updateLiveRepoCounts(count) {
+  if (typeof count !== 'number' || Number.isNaN(count)) return;
+  document.querySelectorAll('.live-repo-count').forEach((el) => {
+    el.textContent = String(count);
+  });
+}
+
+function applyAllReposFilter() {
+  const grid = document.getElementById('all-repos-grid');
+  const searchInput = document.getElementById('all-repos-search');
+  const visibleCountEl = document.getElementById('visible-repo-count');
+  if (!grid) return;
+
+  const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+  const cards = grid.querySelectorAll('.project-card');
+  let visible = 0;
+
+  cards.forEach((card) => {
+    const haystack = (
+      (card.getAttribute('data-search') || '') +
+      ' ' +
+      card.textContent
+    ).toLowerCase();
+    const matches = !query || haystack.includes(query);
+    card.classList.toggle('hide', !matches);
+    if (matches) visible++;
+  });
+
+  if (visibleCountEl) {
+    visibleCountEl.textContent = String(visible);
+  }
+}
+
+function initAllReposSearch() {
+  const searchInput = document.getElementById('all-repos-search');
+  if (!searchInput) return;
+  searchInput.addEventListener('input', applyAllReposFilter);
+  applyAllReposFilter();
+}
+
+const CURATED_PUBLIC_REPOS = {
+  'pose2play': {
+    priority: 1,
+    category: 'FYP • Computer Vision • VR',
+    title: 'Pose2Play: VR Physical Therapy Platform',
+    description: 'VR rehabilitation platform combining Unity XR with real-time AI pose detection (YOLOv8 / MediaPipe) for biomechanical tracking and exercise correction via low-latency IPC.',
+    stack: 'C#, Unity VR, YOLOv8, PyTorch, Python, Sockets',
+    search: 'pose2play fyp computer vision vr c# yolov8 mediapipe unity'
+  },
+  'multimodal-rag-semantic-search': {
+    priority: 2,
+    category: 'Multimodal AI • LLMs',
+    title: 'Multimodal Document RAG & Semantic Search',
+    description: 'Multimodal retrieval pipeline with Vision-Language embeddings and Gemma 3 for financial PDFs, paired with semantic product search on Amazon ESCI using fine-tuned BERT-Tiny.',
+    stack: 'Python, Gemma 3, CLIP, FAISS, PyTorch, BERT-Tiny',
+    search: 'multimodal-rag-semantic-search ai ml gemma 3 clip faiss bert-tiny esci python jupyter'
+  },
+  'crag-advanced-rag-pipelines': {
+    priority: 3,
+    category: 'Evaluation • RAG',
+    title: 'CRAG: Multi-Pipeline RAG Benchmark',
+    description: 'Advanced RAG pipelines (RAG Fusion, HyDE, CRAG, Graph RAG, RRR) evaluated on the Meta CRAG benchmark with a React and Flask web interface.',
+    stack: 'Python, Meta CRAG, FAISS, spaCy NER, Flask, React',
+    search: 'crag-advanced-rag-pipelines rag hyde fusion graph python flask react'
+  },
+  'neural-network-acceleration': {
+    priority: 4,
+    category: 'HPC • CUDA C++',
+    title: 'CUDA Neural Network Kernel Acceleration',
+    description: 'Custom CUDA C++ kernels for general matrix multiplication and 2D convolutions using shared-memory tiling and coalesced memory access to accelerate neural network execution.',
+    stack: 'CUDA, C++, Shared Memory, NVIDIA Nsight',
+    search: 'neural-network-acceleration cuda hpc gpu gemm convolution c++'
+  },
+  'media-converter': {
+    priority: 5,
+    category: 'CLI Tool • Python',
+    title: 'media-converter: MOV & HEIC Media CLI',
+    description: 'Cross-platform command-line tool and Python library for batch converting MOV video files to MP4 and HEIC images to PNG.',
+    stack: 'Python, CLI, Media Processing',
+    search: 'media-converter python cli mov mp4 heic png ffmpeg'
+  },
+  'cnn-sequence-autoregressive-models': {
+    priority: 6,
+    category: 'Generative AI • PyTorch',
+    title: 'CNN, Sequence & Autoregressive Models',
+    description: 'PyTorch implementations of CIFAR-10 CNN feature map ablations, a word-level Next-Word RNN on Tiny Shakespeare, and PixelCNN/PixelRNN models on CIFAR-10.',
+    stack: 'Python, PyTorch, PixelCNN, PixelRNN, CNN',
+    search: 'cnn-sequence-autoregressive-models pytorch pixelcnn pixelrnn rnn cifar-10 python'
+  },
+  'gomatch': {
+    priority: 7,
+    category: 'Full-Stack • Mobile',
+    title: 'GoMatch: Ride-Sharing Mobile App',
+    description: 'Cross-platform ride-sharing application built with Flutter, Node.js, Express, and MongoDB featuring driver matching, GPS tracking, and live route coordination.',
+    stack: 'Dart, Flutter, Node.js, Express, MongoDB',
+    search: 'gomatch flutter dart nodejs express mongodb ride sharing mobile'
+  },
+  'quizverse': {
+    priority: 8,
+    category: 'Full-Stack • Web',
+    title: 'QuizVerse: Interactive Quiz Platform',
+    description: 'Web application for creating, sharing, and participating in quizzes with local and Google OAuth authentication, customizable profiles, and an admin dashboard.',
+    stack: 'Vue.js, Node.js, Express, MongoDB, Google OAuth',
+    search: 'quizverse vue nodejs express mongodb oauth web full-stack'
+  },
+  'ghazalabukhari': {
+    priority: 9,
+    category: 'Frontend • React',
+    title: 'Ghazala Bukhari: Commercial Brand Showcase',
+    description: 'Modern brand website built with React and Vite for fashion designer Ghazala Bukhari, showcasing collections, brand identity, and bespoke services.',
+    stack: 'React, Vite, CSS, Responsive UI',
+    search: 'ghazalabukhari react vite css frontend fashion showcase'
+  },
+  'infosec_a2': {
+    priority: 10,
+    category: 'Security • Cryptography',
+    title: 'Secure Chat System (Application Layer)',
+    description: 'Application-layer encrypted client-server chat system built without TLS, implementing AES-128 CBC encryption, PKCS7 padding, and per-message initialization vectors.',
+    stack: 'Python, AES-128, Cryptography, Sockets',
+    search: 'infosec_a2 python security cryptography aes chat sockets'
+  },
+  'ahmed-hannan.github.io': {
+    priority: 11,
+    category: 'Web • Portfolio',
+    title: 'ahmed-hannan.github.io',
+    description: 'Source repository for this personal portfolio website featuring a 3D canvas backdrop, dynamic GitHub API repository syncing, and GitHub Pages deployment.',
+    stack: 'HTML5, CSS3, Vanilla JS, GitHub Pages',
+    search: 'ahmed-hannan.github.io portfolio html css javascript github pages'
+  },
+  'i220943_i221003_compilerconst_phase2': {
+    priority: 12,
+    category: 'Compilers • C++ (Fork)',
+    title: 'Compiler Construction: CFG Parser Tools',
+    description: 'C++ parser preprocessing pipeline implementing context-free grammar left-recursion removal, left-factoring, and FIRST/FOLLOW set computation.',
+    stack: 'C++, Formal Grammars, Parsing',
+    search: 'compiler construction cfg left factoring recursion first follow c++ fork'
+  },
+  'serverclientcommunication': {
+    priority: 13,
+    category: 'Systems • C++',
+    title: 'ServerClientCommunication',
+    description: 'Inter-process server-client terminal communication engine implemented in C++ on Ubuntu Linux.',
+    stack: 'C++, Ubuntu Linux, IPC',
+    search: 'serverclientcommunication c++ linux ubuntu ipc terminals'
+  },
+  'pacmanmultithreading': {
+    priority: 14,
+    category: 'Concurrency • C++',
+    title: 'PacmanMultithreading',
+    description: 'Multithreaded Pacman game built with C++ and SFML, managing independent ghost and input threads with synchronized game state updates.',
+    stack: 'C++, POSIX Threads, SFML',
+    search: 'pacmanmultithreading c++ sfml multithreading concurrency game'
+  },
+  'x86pacman': {
+    priority: 15,
+    category: 'Low-Level • Assembly',
+    title: 'x86Pacman',
+    description: 'Terminal-based Pacman game written in x86 Assembly language with direct console rendering, keyboard interrupts, and ghost movement logic.',
+    stack: 'x86 Assembly, MASM, Irvine32',
+    search: 'x86pacman assembly masm low-level terminal game'
+  },
+  'dataprojectsummers': {
+    priority: 16,
+    category: 'Data Structures • C++',
+    title: 'dataprojectSummers',
+    description: 'C++ classroom and quiz management system built from scratch using custom binary search trees, heaps, queues, and file persistence.',
+    stack: 'C++, Trees, Heaps, Queues',
+    search: 'dataprojectsummers c++ data structures binary tree heap queue'
+  },
+  'spaceshooter': {
+    priority: 17,
+    category: 'Game Dev • C++',
+    title: 'SpaceShooter',
+    description: '2D arcade space shooter game developed in C++ using SFML on Ubuntu with sprite collision detection and wave progression.',
+    stack: 'C++, SFML, Linux',
+    search: 'spaceshooter c++ sfml ubuntu 2d arcade game'
+  },
+  'tetris': {
+    priority: 18,
+    category: 'Game Dev • C / C++',
+    title: 'Tetris',
+    description: 'Classic Tetris remake in C/C++ with SFML audio and graphics, adding color-matching bomb mechanics that clear connected blocks on impact.',
+    stack: 'C, C++, SFML, Matrix Logic',
+    search: 'tetris c c++ sfml game ubuntu'
+  },
+  'hangmanbasic': {
+    priority: 19,
+    category: 'Foundations • C++',
+    title: 'HangmanBasic',
+    description: 'Foundational C++ console word-guessing game built around string handling, state loops, and interactive terminal prompts.',
+    stack: 'C++, Terminal I/O',
+    search: 'hangmanbasic c++ console game algorithms'
+  },
+  'summersdata': {
+    priority: 20,
+    category: 'Coursework Archive',
+    title: 'SummersData',
+    description: 'Initial coursework repository created alongside the summer Data Structures workspace on GitHub.',
+    stack: 'GitHub Repository',
+    search: 'summersdata data structures archive repository'
+  },
+  'ahmed-hannan': {
+    priority: 21,
+    category: 'GitHub Profile • Automation',
+    title: 'ahmed-hannan (Profile README)',
+    description: 'GitHub profile repository featuring custom SVG banners and scheduled GitHub Actions workflows that generate live GraphQL activity cards and contribution snakes.',
+    stack: 'Python, GitHub Actions, GraphQL API, SVG',
+    search: 'ahmed-hannan profile readme github actions python svg stats'
+  }
+};
+
+function renderLiveRepoCards(repos) {
+  const grid = document.getElementById('all-repos-grid');
+  if (!grid || !Array.isArray(repos) || !repos.length) return;
+
+  const sorted = [...repos].sort((a, b) => {
+    const metaA = CURATED_PUBLIC_REPOS[a.name.toLowerCase()];
+    const metaB = CURATED_PUBLIC_REPOS[b.name.toLowerCase()];
+    const prioA = metaA ? metaA.priority : 0;
+    const prioB = metaB ? metaB.priority : 0;
+    if (prioA !== prioB) {
+      if (prioA === 0) return -1;
+      if (prioB === 0) return 1;
+      return prioA - prioB;
+    }
+    return new Date(b.pushed_at || 0) - new Date(a.pushed_at || 0);
+  });
+
+  grid.innerHTML = sorted.map((repo) => {
+    const key = repo.name.toLowerCase();
+    const meta = CURATED_PUBLIC_REPOS[key];
+    const lang = repo.language || 'Repository';
+    const category = meta
+      ? meta.category
+      : `${repo.fork ? 'Fork • ' : 'Public Repo • '}${lang}`;
+    const title = meta ? meta.title : repo.name;
+    const description =
+      (meta && meta.description) ||
+      repo.description ||
+      `Public ${lang} repository on GitHub.`;
+    const stack = meta ? meta.stack : lang;
+    const searchTokens = [
+      repo.name,
+      lang,
+      description,
+      meta ? meta.search : '',
+      ...(Array.isArray(repo.topics) ? repo.topics : [])
+    ].join(' ');
+
+    return `
+      <article class="project-card" data-search="${escapeHtml(searchTokens)}">
+        <div>
+          <div class="project-card-header">
+            <span class="project-category-text">${escapeHtml(category)}</span>
+            <div class="project-actions">
+              <a href="${escapeHtml(repo.html_url)}" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="${escapeHtml(repo.name)} GitHub">
+                <i class="fa-brands fa-github"></i>
+              </a>
+            </div>
+          </div>
+          <h3 class="project-title">
+            <a href="${escapeHtml(repo.html_url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(title)}</a>
+          </h3>
+          <p class="project-description">${escapeHtml(description)}</p>
+          <div class="project-tech-text">
+            <strong>Stack:</strong> ${escapeHtml(stack)}
+          </div>
+        </div>
+        <div class="project-footer">
+          <a href="${escapeHtml(repo.html_url)}" target="_blank" rel="noopener noreferrer" class="project-link-cta">
+            <span>View Repository</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+      </article>
+    `;
+  }).join('');
+
+  initCardSpotlight();
+  applyAllReposFilter();
+}
+
+async function initGitHubReposSync() {
+  const CACHE_KEY = 'ah_github_public_sync_v1';
+  const CACHE_TTL_MS = 10 * 60 * 1000;
+  const needsRepoList = Boolean(document.getElementById('all-repos-grid'));
+
+  try {
+    const cachedRaw = sessionStorage.getItem(CACHE_KEY);
+    if (cachedRaw) {
+      const cached = JSON.parse(cachedRaw);
+      const fresh = Date.now() - cached.timestamp < CACHE_TTL_MS;
+      if (fresh && typeof cached.publicCount === 'number' && (!needsRepoList || Array.isArray(cached.repos))) {
+        updateLiveRepoCounts(cached.publicCount);
+        if (needsRepoList && cached.repos) {
+          renderLiveRepoCards(cached.repos);
+        }
+        return;
+      }
+    }
+  } catch {
+    // Ignore storage errors and proceed with network fetch
+  }
+
+  try {
+    const userResp = await fetch('https://api.github.com/users/ahmed-hannan');
+    if (!userResp.ok) return;
+    const userData = await userResp.json();
+    let publicCount = typeof userData.public_repos === 'number' ? userData.public_repos : null;
+
+    let repos = null;
+    if (needsRepoList) {
+      const reposResp = await fetch('https://api.github.com/users/ahmed-hannan/repos?per_page=100&sort=pushed');
+      if (reposResp.ok) {
+        const fetched = await reposResp.json();
+        if (Array.isArray(fetched)) {
+          repos = fetched;
+          publicCount = fetched.length;
+        }
+      }
+    }
+
+    if (publicCount !== null) {
+      updateLiveRepoCounts(publicCount);
+    }
+    if (needsRepoList && repos) {
+      renderLiveRepoCards(repos);
+    }
+
+    try {
+      sessionStorage.setItem(
+        CACHE_KEY,
+        JSON.stringify({
+          timestamp: Date.now(),
+          publicCount,
+          repos
+        })
+      );
+    } catch {
+      // Ignore storage quota issues
+    }
+  } catch {
+    // Graceful fallback to server-rendered counts and cards
+  }
 }

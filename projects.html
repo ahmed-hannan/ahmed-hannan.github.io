@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>All Projects | Ahmed Hannan</title>
+  <title>All Repositories | Ahmed Hannan</title>
   
-  <meta name="description" content="All 11 engineering projects and research systems by Ahmed Hannan — Computer Vision, Multimodal RAG, CUDA HPC, and Full-Stack Applications.">
+  <meta name="description" content="All 21 public GitHub repositories and engineering projects by Ahmed Hannan — Computer Vision, Multimodal RAG, CUDA HPC, Systems, and Full-Stack Applications.">
   <meta name="author" content="Ahmed Hannan">
   <meta name="theme-color" content="#0a0b0e">
 
@@ -37,7 +37,7 @@
       <nav class="nav-menu" id="nav-menu" aria-label="Main Navigation">
         <a href="index.html#hero" class="nav-link">Home</a>
         <a href="index.html#projects" class="nav-link">Featured</a>
-        <a href="projects.html" class="nav-link active">All Projects (11)</a>
+        <a href="projects.html" class="nav-link active">All Repos (<span class="live-repo-count">21</span>)</a>
         <a href="index.html#experience" class="nav-link">Experience</a>
         <a href="index.html#skills" class="nav-link">Skills</a>
         <a href="index.html#cv" class="nav-link">CV</a>
@@ -60,22 +60,33 @@
     <div class="container">
       
       <!-- Page Header -->
-      <div style="margin-bottom: 2.5rem;">
+      <div style="margin-bottom: 2rem;">
         <a href="index.html#projects" class="btn btn-outline-red btn-sm" style="margin-bottom: 1rem; display: inline-flex;">
           <i class="fa-solid fa-arrow-left"></i>
           <span>Back to Home</span>
         </a>
-        <h1 class="section-title" style="margin-top: 0.5rem;">All <span>Projects &amp; Systems</span></h1>
+        <h1 class="section-title" style="margin-top: 0.5rem;">All <span>Public Repositories</span></h1>
         <p class="section-description" style="margin-left: 0; text-align: left;">
-          Complete catalog of 11 engineering platforms, research implementations, and systems projects.
+          Complete catalog of all <span class="live-repo-count">21</span> public repositories on github.com/ahmed-hannan, synced live with the GitHub API.
         </p>
       </div>
 
-      <!-- Projects Grid (All 11 Projects) -->
-      <div class="projects-grid">
+      <!-- Search & Live Count Bar -->
+      <div class="projects-filter-bar">
+        <div class="projects-search-box">
+          <i class="fa-solid fa-magnifying-glass projects-search-icon" aria-hidden="true"></i>
+          <input type="text" id="all-repos-search" class="projects-search-input" placeholder="Filter repositories by name, language, or keyword..." aria-label="Filter repositories">
+        </div>
+        <div id="all-repos-status" class="projects-status-text">
+          Showing <span id="visible-repo-count">21</span> of <span class="live-repo-count">21</span> public repositories
+        </div>
+      </div>
+
+      <!-- Public Repositories Grid (All 21 Public GitHub Repositories) -->
+      <div class="projects-grid" id="all-repos-grid">
 
         <!-- 1. Pose2Play -->
-        <article class="project-card">
+        <article class="project-card" data-search="pose2play fyp computer vision vr c# yolov8 mediapipe unity">
           <div>
             <div class="project-card-header">
               <span class="project-category-text">FYP &bull; Computer Vision &bull; VR</span>
@@ -89,10 +100,10 @@
               <a href="https://github.com/ahmed-hannan/Pose2Play" target="_blank" rel="noopener noreferrer">Pose2Play: VR Physical Therapy Platform</a>
             </h3>
             <p class="project-description">
-              Interactive physical therapy rehabilitation system streaming YOLOv8 skeletal keypoints over an IPC socket bridge to Unity VR at 30+ FPS for real-time posture feedback and form correction.
+              VR rehabilitation platform combining Unity XR with real-time AI pose detection (YOLOv8 / MediaPipe) for biomechanical tracking and exercise correction via low-latency IPC.
             </p>
             <div class="project-tech-text">
-              <strong>Stack:</strong> YOLOv8, Unity VR, PyTorch, C#, Python, Sockets
+              <strong>Stack:</strong> C#, Unity VR, YOLOv8, PyTorch, Python, Sockets
             </div>
           </div>
           <div class="project-footer">
@@ -103,8 +114,8 @@
           </div>
         </article>
 
-        <!-- 2. Multimodal Document RAG -->
-        <article class="project-card">
+        <!-- 2. multimodal-rag-semantic-search -->
+        <article class="project-card" data-search="multimodal-rag-semantic-search ai ml gemma 3 clip faiss bert-tiny esci python jupyter">
           <div>
             <div class="project-card-header">
               <span class="project-category-text">Multimodal AI &bull; LLMs</span>
@@ -118,10 +129,10 @@
               <a href="https://github.com/ahmed-hannan/multimodal-rag-semantic-search" target="_blank" rel="noopener noreferrer">Multimodal Document RAG &amp; Semantic Search</a>
             </h3>
             <p class="project-description">
-              End-to-end multimodal retrieval pipeline parsing text, tables, and charts from financial PDFs using PyMuPDF and dual CLIP/MiniLM embeddings in FAISS, with quantized Gemma 3 inference within 3 GB VRAM.
+              Multimodal retrieval pipeline with Vision-Language embeddings and Gemma 3 for financial PDFs, paired with semantic product search on Amazon ESCI using fine-tuned BERT-Tiny.
             </p>
             <div class="project-tech-text">
-              <strong>Stack:</strong> Google Gemma 3, CLIP, FAISS, PyTorch, BERT-Tiny, Amazon ESCI
+              <strong>Stack:</strong> Python, Gemma 3, CLIP, FAISS, PyTorch, BERT-Tiny
             </div>
           </div>
           <div class="project-footer">
@@ -132,8 +143,8 @@
           </div>
         </article>
 
-        <!-- 3. CRAG Benchmark -->
-        <article class="project-card">
+        <!-- 3. crag-advanced-rag-pipelines -->
+        <article class="project-card" data-search="crag-advanced-rag-pipelines rag hyde fusion graph python flask react">
           <div>
             <div class="project-card-header">
               <span class="project-category-text">Evaluation &bull; RAG</span>
@@ -147,10 +158,10 @@
               <a href="https://github.com/ahmed-hannan/crag-advanced-rag-pipelines" target="_blank" rel="noopener noreferrer">CRAG: Multi-Pipeline RAG Benchmark</a>
             </h3>
             <p class="project-description">
-              Comprehensive evaluation benchmark comparing 7 retrieval strategies (Standard RAG, RAG Fusion, HyDE, Corrective RAG, Graph RAG) on Meta CRAG web search data with automated spaCy evaluation.
+              Advanced RAG pipelines (RAG Fusion, HyDE, CRAG, Graph RAG, RRR) evaluated on the Meta CRAG benchmark with a React and Flask web interface.
             </p>
             <div class="project-tech-text">
-              <strong>Stack:</strong> Meta CRAG, FAISS, spaCy NER, Flask REST, React, Vite
+              <strong>Stack:</strong> Python, Meta CRAG, FAISS, spaCy NER, Flask, React
             </div>
           </div>
           <div class="project-footer">
@@ -161,8 +172,8 @@
           </div>
         </article>
 
-        <!-- 4. CUDA Kernel Acceleration -->
-        <article class="project-card">
+        <!-- 4. Neural-Network-Acceleration -->
+        <article class="project-card" data-search="neural-network-acceleration cuda hpc gpu gemm convolution c++">
           <div>
             <div class="project-card-header">
               <span class="project-category-text">HPC &bull; CUDA C++</span>
@@ -176,10 +187,10 @@
               <a href="https://github.com/ahmed-hannan/Neural-Network-Acceleration" target="_blank" rel="noopener noreferrer">CUDA Neural Network Kernel Acceleration</a>
             </h3>
             <p class="project-description">
-              Custom CUDA C++ kernels for general matrix multiplication (GEMM) and 2D convolutions, applying 2D shared-memory tiling and memory coalescing to maximize GPU memory bus throughput.
+              Custom CUDA C++ kernels for general matrix multiplication and 2D convolutions using shared-memory tiling and coalesced memory access to accelerate neural network execution.
             </p>
             <div class="project-tech-text">
-              <strong>Stack:</strong> CUDA C++, Tensor Cores, Shared Memory, NVIDIA Nsight, C++
+              <strong>Stack:</strong> CUDA, C++, Shared Memory, NVIDIA Nsight
             </div>
           </div>
           <div class="project-footer">
@@ -190,58 +201,58 @@
           </div>
         </article>
 
-        <!-- 5. ParButterfly Graph Analytics -->
-        <article class="project-card">
+        <!-- 5. media-converter -->
+        <article class="project-card" data-search="media-converter python cli mov mp4 heic png ffmpeg">
           <div>
             <div class="project-card-header">
-              <span class="project-category-text">HPC &bull; OpenMP &bull; MPI</span>
+              <span class="project-category-text">CLI Tool &bull; Python</span>
               <div class="project-actions">
-                <a href="https://github.com/ahmed-hannan/parbutterfly" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="ParButterfly GitHub">
+                <a href="https://github.com/ahmed-hannan/media-converter" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="media-converter GitHub">
                   <i class="fa-brands fa-github"></i>
                 </a>
               </div>
             </div>
             <h3 class="project-title">
-              <a href="https://github.com/ahmed-hannan/parbutterfly" target="_blank" rel="noopener noreferrer">ParButterfly: Billion-Edge Graph Motif Mining</a>
+              <a href="https://github.com/ahmed-hannan/media-converter" target="_blank" rel="noopener noreferrer">media-converter: MOV &amp; HEIC Media CLI</a>
             </h3>
             <p class="project-description">
-              Parallel counting of 4-vertex butterfly motifs on billion-edge bipartite graphs using OpenMP multithreading and MPI distributed message passing, optimizing CSR storage and cache locality.
+              Cross-platform command-line tool and Python library for batch converting MOV video files to MP4 and HEIC images to PNG.
             </p>
             <div class="project-tech-text">
-              <strong>Stack:</strong> C/C++, OpenMP, MPI, Graph Analytics, Cluster Computing
+              <strong>Stack:</strong> Python, CLI, Media Processing
             </div>
           </div>
           <div class="project-footer">
-            <a href="https://github.com/ahmed-hannan/parbutterfly" target="_blank" rel="noopener noreferrer" class="project-link-cta">
+            <a href="https://github.com/ahmed-hannan/media-converter" target="_blank" rel="noopener noreferrer" class="project-link-cta">
               <span>View Repository</span>
               <i class="fa-solid fa-arrow-right"></i>
             </a>
           </div>
         </article>
 
-        <!-- 6. Deep Vision & Autoregressive Models -->
-        <article class="project-card">
+        <!-- 6. cnn-sequence-autoregressive-models -->
+        <article class="project-card" data-search="cnn-sequence-autoregressive-models pytorch pixelcnn pixelrnn rnn cifar-10 python">
           <div>
             <div class="project-card-header">
               <span class="project-category-text">Generative AI &bull; PyTorch</span>
               <div class="project-actions">
-                <a href="https://github.com/ahmed-hannan/CNN-Sequence-Autoregressive-Models" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="Autoregressive Models GitHub">
+                <a href="https://github.com/ahmed-hannan/cnn-sequence-autoregressive-models" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="Autoregressive Models GitHub">
                   <i class="fa-brands fa-github"></i>
                 </a>
               </div>
             </div>
             <h3 class="project-title">
-              <a href="https://github.com/ahmed-hannan/CNN-Sequence-Autoregressive-Models" target="_blank" rel="noopener noreferrer">Deep Vision &amp; Autoregressive Models</a>
+              <a href="https://github.com/ahmed-hannan/cnn-sequence-autoregressive-models" target="_blank" rel="noopener noreferrer">CNN, Sequence &amp; Autoregressive Models</a>
             </h3>
             <p class="project-description">
-              PyTorch implementations of autoregressive generative models including PixelCNN (masked convolutions), PixelRNN, recurrent language models, and CNN classification benchmarks on CIFAR-10.
+              PyTorch implementations of CIFAR-10 CNN feature map ablations, a word-level Next-Word RNN on Tiny Shakespeare, and PixelCNN/PixelRNN models on CIFAR-10.
             </p>
             <div class="project-tech-text">
-              <strong>Stack:</strong> PyTorch, PixelCNN, RNN, LSTM, Computer Vision, Generative AI
+              <strong>Stack:</strong> Python, PyTorch, PixelCNN, PixelRNN, CNN
             </div>
           </div>
           <div class="project-footer">
-            <a href="https://github.com/ahmed-hannan/CNN-Sequence-Autoregressive-Models" target="_blank" rel="noopener noreferrer" class="project-link-cta">
+            <a href="https://github.com/ahmed-hannan/cnn-sequence-autoregressive-models" target="_blank" rel="noopener noreferrer" class="project-link-cta">
               <span>View Repository</span>
               <i class="fa-solid fa-arrow-right"></i>
             </a>
@@ -249,7 +260,7 @@
         </article>
 
         <!-- 7. GoMatch -->
-        <article class="project-card">
+        <article class="project-card" data-search="gomatch flutter dart nodejs express mongodb ride sharing mobile">
           <div>
             <div class="project-card-header">
               <span class="project-category-text">Full-Stack &bull; Mobile</span>
@@ -260,13 +271,13 @@
               </div>
             </div>
             <h3 class="project-title">
-              <a href="https://github.com/ahmed-hannan/GoMatch" target="_blank" rel="noopener noreferrer">GoMatch: Real-Time Geospatial Ride Sharing</a>
+              <a href="https://github.com/ahmed-hannan/GoMatch" target="_blank" rel="noopener noreferrer">GoMatch: Ride-Sharing Mobile App</a>
             </h3>
             <p class="project-description">
-              Cross-platform ride-hailing app with Flutter, Node.js, Express, and MongoDB featuring real-time driver matching, background GPS tracking, and WebSocket location streaming.
+              Cross-platform ride-sharing application built with Flutter, Node.js, Express, and MongoDB featuring driver matching, GPS tracking, and live route coordination.
             </p>
             <div class="project-tech-text">
-              <strong>Stack:</strong> Flutter, Node.js, Express, MongoDB, WebSockets, Google Maps API
+              <strong>Stack:</strong> Dart, Flutter, Node.js, Express, MongoDB
             </div>
           </div>
           <div class="project-footer">
@@ -278,10 +289,10 @@
         </article>
 
         <!-- 8. QuizVerse -->
-        <article class="project-card">
+        <article class="project-card" data-search="quizverse vue nodejs express mongodb oauth web full-stack">
           <div>
             <div class="project-card-header">
-              <span class="project-category-text">Full-Stack &bull; MERN</span>
+              <span class="project-category-text">Full-Stack &bull; Web</span>
               <div class="project-actions">
                 <a href="https://github.com/ahmed-hannan/QuizVerse" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="QuizVerse GitHub">
                   <i class="fa-brands fa-github"></i>
@@ -289,13 +300,13 @@
               </div>
             </div>
             <h3 class="project-title">
-              <a href="https://github.com/ahmed-hannan/QuizVerse" target="_blank" rel="noopener noreferrer">QuizVerse: Interactive Assessment Platform</a>
+              <a href="https://github.com/ahmed-hannan/QuizVerse" target="_blank" rel="noopener noreferrer">QuizVerse: Interactive Quiz Platform</a>
             </h3>
             <p class="project-description">
-              Full-stack assessment platform featuring quiz authoring, real-time timed challenges, role-based access control, Google OAuth, and interactive player performance analytics.
+              Web application for creating, sharing, and participating in quizzes with local and Google OAuth authentication, customizable profiles, and an admin dashboard.
             </p>
             <div class="project-tech-text">
-              <strong>Stack:</strong> React.js, Node.js, Express.js, MongoDB, Tailwind CSS, REST APIs
+              <strong>Stack:</strong> Vue.js, Node.js, Express, MongoDB, Google OAuth
             </div>
           </div>
           <div class="project-footer">
@@ -306,66 +317,8 @@
           </div>
         </article>
 
-        <!-- 9. Enterprise Field Operations -->
-        <article class="project-card">
-          <div>
-            <div class="project-card-header">
-              <span class="project-category-text">Enterprise Mobile &bull; Flutter</span>
-              <div class="project-actions">
-                <a href="https://github.com/ahmed-hannan/enterprise-field-operations" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="Enterprise Field Operations GitHub">
-                  <i class="fa-brands fa-github"></i>
-                </a>
-              </div>
-            </div>
-            <h3 class="project-title">
-              <a href="https://github.com/ahmed-hannan/enterprise-field-operations" target="_blank" rel="noopener noreferrer">Enterprise Field Operations Platform</a>
-            </h3>
-            <p class="project-description">
-              Offline-first mobile application in Flutter for field distribution logistics, order lifecycles, and inventory management with SQLite background reconciliation.
-            </p>
-            <div class="project-tech-text">
-              <strong>Stack:</strong> Flutter, SQLite, Dart, REST APIs, Offline Sync
-            </div>
-          </div>
-          <div class="project-footer">
-            <a href="https://github.com/ahmed-hannan/enterprise-field-operations" target="_blank" rel="noopener noreferrer" class="project-link-cta">
-              <span>View Repository</span>
-              <i class="fa-solid fa-arrow-right"></i>
-            </a>
-          </div>
-        </article>
-
-        <!-- 10. Project Montage -->
-        <article class="project-card">
-          <div>
-            <div class="project-card-header">
-              <span class="project-category-text">Agentic AI &bull; LangGraph</span>
-              <div class="project-actions">
-                <a href="https://github.com/ahmed-hannan/project-montage" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="Project Montage GitHub">
-                  <i class="fa-brands fa-github"></i>
-                </a>
-              </div>
-            </div>
-            <h3 class="project-title">
-              <a href="https://github.com/ahmed-hannan/project-montage" target="_blank" rel="noopener noreferrer">Project Montage: Multi-Agent Orchestration</a>
-            </h3>
-            <p class="project-description">
-              Autonomous multi-agent pipeline orchestrating specialized LLM worker nodes for research, code synthesis, and multi-turn planning using LangGraph and LangChain.
-            </p>
-            <div class="project-tech-text">
-              <strong>Stack:</strong> Python, LangChain, LangGraph, LLM Agents, Prompt Engineering
-            </div>
-          </div>
-          <div class="project-footer">
-            <a href="https://github.com/ahmed-hannan/project-montage" target="_blank" rel="noopener noreferrer" class="project-link-cta">
-              <span>View Repository</span>
-              <i class="fa-solid fa-arrow-right"></i>
-            </a>
-          </div>
-        </article>
-
-        <!-- 11. Ghazala Bukhari -->
-        <article class="project-card">
+        <!-- 9. GhazalaBukhari -->
+        <article class="project-card" data-search="ghazalabukhari react vite css frontend fashion showcase">
           <div>
             <div class="project-card-header">
               <span class="project-category-text">Frontend &bull; React</span>
@@ -379,10 +332,10 @@
               <a href="https://github.com/ahmed-hannan/GhazalaBukhari" target="_blank" rel="noopener noreferrer">Ghazala Bukhari: Commercial Brand Showcase</a>
             </h3>
             <p class="project-description">
-              Luxury commercial brand showcase featuring responsive product lookbooks, smooth layout transitions, and high-performance media rendering.
+              Modern brand website built with React and Vite for fashion designer Ghazala Bukhari, showcasing collections, brand identity, and bespoke services.
             </p>
             <div class="project-tech-text">
-              <strong>Stack:</strong> React.js, Vite, Modern CSS, Responsive Design
+              <strong>Stack:</strong> React, Vite, CSS, Responsive UI
             </div>
           </div>
           <div class="project-footer">
@@ -393,12 +346,434 @@
           </div>
         </article>
 
+        <!-- 10. infoSec_A2 -->
+        <article class="project-card" data-search="infosec_a2 python security cryptography aes chat sockets">
+          <div>
+            <div class="project-card-header">
+              <span class="project-category-text">Security &bull; Cryptography</span>
+              <div class="project-actions">
+                <a href="https://github.com/ahmed-hannan/infoSec_A2" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="infoSec_A2 GitHub">
+                  <i class="fa-brands fa-github"></i>
+                </a>
+              </div>
+            </div>
+            <h3 class="project-title">
+              <a href="https://github.com/ahmed-hannan/infoSec_A2" target="_blank" rel="noopener noreferrer">Secure Chat System (Application Layer)</a>
+            </h3>
+            <p class="project-description">
+              Application-layer encrypted client-server chat system built without TLS, implementing AES-128 CBC encryption, PKCS7 padding, and per-message initialization vectors.
+            </p>
+            <div class="project-tech-text">
+              <strong>Stack:</strong> Python, AES-128, Cryptography, Sockets
+            </div>
+          </div>
+          <div class="project-footer">
+            <a href="https://github.com/ahmed-hannan/infoSec_A2" target="_blank" rel="noopener noreferrer" class="project-link-cta">
+              <span>View Repository</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </article>
+
+        <!-- 11. ahmed-hannan.github.io -->
+        <article class="project-card" data-search="ahmed-hannan.github.io portfolio html css javascript github pages">
+          <div>
+            <div class="project-card-header">
+              <span class="project-category-text">Web &bull; Portfolio</span>
+              <div class="project-actions">
+                <a href="https://github.com/ahmed-hannan/ahmed-hannan.github.io" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="Portfolio Repo GitHub">
+                  <i class="fa-brands fa-github"></i>
+                </a>
+              </div>
+            </div>
+            <h3 class="project-title">
+              <a href="https://github.com/ahmed-hannan/ahmed-hannan.github.io" target="_blank" rel="noopener noreferrer">ahmed-hannan.github.io</a>
+            </h3>
+            <p class="project-description">
+              Source repository for this personal portfolio website featuring a 3D canvas backdrop, dynamic GitHub API repository syncing, and GitHub Pages deployment.
+            </p>
+            <div class="project-tech-text">
+              <strong>Stack:</strong> HTML5, CSS3, Vanilla JS, GitHub Pages
+            </div>
+          </div>
+          <div class="project-footer">
+            <a href="https://github.com/ahmed-hannan/ahmed-hannan.github.io" target="_blank" rel="noopener noreferrer" class="project-link-cta">
+              <span>View Repository</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </article>
+
+        <!-- 12. i220943_i221003_CompilerConst_Phase2 -->
+        <article class="project-card" data-search="compiler construction cfg left factoring recursion first follow c++ fork">
+          <div>
+            <div class="project-card-header">
+              <span class="project-category-text">Compilers &bull; C++ (Fork)</span>
+              <div class="project-actions">
+                <a href="https://github.com/ahmed-hannan/i220943_i221003_CompilerConst_Phase2" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="Compiler Construction GitHub">
+                  <i class="fa-brands fa-github"></i>
+                </a>
+              </div>
+            </div>
+            <h3 class="project-title">
+              <a href="https://github.com/ahmed-hannan/i220943_i221003_CompilerConst_Phase2" target="_blank" rel="noopener noreferrer">Compiler Construction: CFG Parser Tools</a>
+            </h3>
+            <p class="project-description">
+              C++ parser preprocessing pipeline implementing context-free grammar left-recursion removal, left-factoring, and FIRST/FOLLOW set computation.
+            </p>
+            <div class="project-tech-text">
+              <strong>Stack:</strong> C++, Formal Grammars, Parsing
+            </div>
+          </div>
+          <div class="project-footer">
+            <a href="https://github.com/ahmed-hannan/i220943_i221003_CompilerConst_Phase2" target="_blank" rel="noopener noreferrer" class="project-link-cta">
+              <span>View Repository</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </article>
+
+        <!-- 13. ServerClientCommunication -->
+        <article class="project-card" data-search="serverclientcommunication c++ linux ubuntu ipc terminals">
+          <div>
+            <div class="project-card-header">
+              <span class="project-category-text">Systems &bull; C++</span>
+              <div class="project-actions">
+                <a href="https://github.com/ahmed-hannan/ServerClientCommunication" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="ServerClientCommunication GitHub">
+                  <i class="fa-brands fa-github"></i>
+                </a>
+              </div>
+            </div>
+            <h3 class="project-title">
+              <a href="https://github.com/ahmed-hannan/ServerClientCommunication" target="_blank" rel="noopener noreferrer">ServerClientCommunication</a>
+            </h3>
+            <p class="project-description">
+              Inter-process server-client terminal communication engine implemented in C++ on Ubuntu Linux.
+            </p>
+            <div class="project-tech-text">
+              <strong>Stack:</strong> C++, Ubuntu Linux, IPC
+            </div>
+          </div>
+          <div class="project-footer">
+            <a href="https://github.com/ahmed-hannan/ServerClientCommunication" target="_blank" rel="noopener noreferrer" class="project-link-cta">
+              <span>View Repository</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </article>
+
+        <!-- 14. PacmanMultithreading -->
+        <article class="project-card" data-search="pacmanmultithreading c++ sfml multithreading concurrency game">
+          <div>
+            <div class="project-card-header">
+              <span class="project-category-text">Concurrency &bull; C++</span>
+              <div class="project-actions">
+                <a href="https://github.com/ahmed-hannan/PacmanMultithreading" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="PacmanMultithreading GitHub">
+                  <i class="fa-brands fa-github"></i>
+                </a>
+              </div>
+            </div>
+            <h3 class="project-title">
+              <a href="https://github.com/ahmed-hannan/PacmanMultithreading" target="_blank" rel="noopener noreferrer">PacmanMultithreading</a>
+            </h3>
+            <p class="project-description">
+              Multithreaded Pacman game built with C++ and SFML, managing independent ghost and input threads with synchronized game state updates.
+            </p>
+            <div class="project-tech-text">
+              <strong>Stack:</strong> C++, POSIX Threads, SFML
+            </div>
+          </div>
+          <div class="project-footer">
+            <a href="https://github.com/ahmed-hannan/PacmanMultithreading" target="_blank" rel="noopener noreferrer" class="project-link-cta">
+              <span>View Repository</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </article>
+
+        <!-- 15. x86Pacman -->
+        <article class="project-card" data-search="x86pacman assembly masm low-level terminal game">
+          <div>
+            <div class="project-card-header">
+              <span class="project-category-text">Low-Level &bull; Assembly</span>
+              <div class="project-actions">
+                <a href="https://github.com/ahmed-hannan/x86Pacman" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="x86Pacman GitHub">
+                  <i class="fa-brands fa-github"></i>
+                </a>
+              </div>
+            </div>
+            <h3 class="project-title">
+              <a href="https://github.com/ahmed-hannan/x86Pacman" target="_blank" rel="noopener noreferrer">x86Pacman</a>
+            </h3>
+            <p class="project-description">
+              Terminal-based Pacman game written in x86 Assembly language with direct console rendering, keyboard interrupts, and ghost movement logic.
+            </p>
+            <div class="project-tech-text">
+              <strong>Stack:</strong> x86 Assembly, MASM, Irvine32
+            </div>
+          </div>
+          <div class="project-footer">
+            <a href="https://github.com/ahmed-hannan/x86Pacman" target="_blank" rel="noopener noreferrer" class="project-link-cta">
+              <span>View Repository</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </article>
+
+        <!-- 16. dataprojectSummers -->
+        <article class="project-card" data-search="dataprojectsummers c++ data structures binary tree heap queue">
+          <div>
+            <div class="project-card-header">
+              <span class="project-category-text">Data Structures &bull; C++</span>
+              <div class="project-actions">
+                <a href="https://github.com/ahmed-hannan/dataprojectSummers" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="dataprojectSummers GitHub">
+                  <i class="fa-brands fa-github"></i>
+                </a>
+              </div>
+            </div>
+            <h3 class="project-title">
+              <a href="https://github.com/ahmed-hannan/dataprojectSummers" target="_blank" rel="noopener noreferrer">dataprojectSummers</a>
+            </h3>
+            <p class="project-description">
+              C++ classroom and quiz management system built from scratch using custom binary search trees, heaps, queues, and file persistence.
+            </p>
+            <div class="project-tech-text">
+              <strong>Stack:</strong> C++, Trees, Heaps, Queues
+            </div>
+          </div>
+          <div class="project-footer">
+            <a href="https://github.com/ahmed-hannan/dataprojectSummers" target="_blank" rel="noopener noreferrer" class="project-link-cta">
+              <span>View Repository</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </article>
+
+        <!-- 17. SpaceShooter -->
+        <article class="project-card" data-search="spaceshooter c++ sfml ubuntu 2d arcade game">
+          <div>
+            <div class="project-card-header">
+              <span class="project-category-text">Game Dev &bull; C++</span>
+              <div class="project-actions">
+                <a href="https://github.com/ahmed-hannan/SpaceShooter" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="SpaceShooter GitHub">
+                  <i class="fa-brands fa-github"></i>
+                </a>
+              </div>
+            </div>
+            <h3 class="project-title">
+              <a href="https://github.com/ahmed-hannan/SpaceShooter" target="_blank" rel="noopener noreferrer">SpaceShooter</a>
+            </h3>
+            <p class="project-description">
+              2D arcade space shooter game developed in C++ using SFML on Ubuntu with sprite collision detection and wave progression.
+            </p>
+            <div class="project-tech-text">
+              <strong>Stack:</strong> C++, SFML, Linux
+            </div>
+          </div>
+          <div class="project-footer">
+            <a href="https://github.com/ahmed-hannan/SpaceShooter" target="_blank" rel="noopener noreferrer" class="project-link-cta">
+              <span>View Repository</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </article>
+
+        <!-- 18. Tetris -->
+        <article class="project-card" data-search="tetris c c++ sfml game ubuntu">
+          <div>
+            <div class="project-card-header">
+              <span class="project-category-text">Game Dev &bull; C / C++</span>
+              <div class="project-actions">
+                <a href="https://github.com/ahmed-hannan/Tetris" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="Tetris GitHub">
+                  <i class="fa-brands fa-github"></i>
+                </a>
+              </div>
+            </div>
+            <h3 class="project-title">
+              <a href="https://github.com/ahmed-hannan/Tetris" target="_blank" rel="noopener noreferrer">Tetris</a>
+            </h3>
+            <p class="project-description">
+              Classic Tetris remake in C/C++ with SFML audio and graphics, adding color-matching bomb mechanics that clear connected blocks on impact.
+            </p>
+            <div class="project-tech-text">
+              <strong>Stack:</strong> C, C++, SFML, Matrix Logic
+            </div>
+          </div>
+          <div class="project-footer">
+            <a href="https://github.com/ahmed-hannan/Tetris" target="_blank" rel="noopener noreferrer" class="project-link-cta">
+              <span>View Repository</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </article>
+
+        <!-- 19. HangmanBasic -->
+        <article class="project-card" data-search="hangmanbasic c++ console game algorithms">
+          <div>
+            <div class="project-card-header">
+              <span class="project-category-text">Foundations &bull; C++</span>
+              <div class="project-actions">
+                <a href="https://github.com/ahmed-hannan/HangmanBasic" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="HangmanBasic GitHub">
+                  <i class="fa-brands fa-github"></i>
+                </a>
+              </div>
+            </div>
+            <h3 class="project-title">
+              <a href="https://github.com/ahmed-hannan/HangmanBasic" target="_blank" rel="noopener noreferrer">HangmanBasic</a>
+            </h3>
+            <p class="project-description">
+              Foundational C++ console word-guessing game built around string handling, state loops, and interactive terminal prompts.
+            </p>
+            <div class="project-tech-text">
+              <strong>Stack:</strong> C++, Terminal I/O
+            </div>
+          </div>
+          <div class="project-footer">
+            <a href="https://github.com/ahmed-hannan/HangmanBasic" target="_blank" rel="noopener noreferrer" class="project-link-cta">
+              <span>View Repository</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </article>
+
+        <!-- 20. SummersData -->
+        <article class="project-card" data-search="summersdata data structures archive repository">
+          <div>
+            <div class="project-card-header">
+              <span class="project-category-text">Coursework Archive</span>
+              <div class="project-actions">
+                <a href="https://github.com/ahmed-hannan/SummersData" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="SummersData GitHub">
+                  <i class="fa-brands fa-github"></i>
+                </a>
+              </div>
+            </div>
+            <h3 class="project-title">
+              <a href="https://github.com/ahmed-hannan/SummersData" target="_blank" rel="noopener noreferrer">SummersData</a>
+            </h3>
+            <p class="project-description">
+              Initial coursework repository created alongside the summer Data Structures workspace on GitHub.
+            </p>
+            <div class="project-tech-text">
+              <strong>Stack:</strong> GitHub Repository
+            </div>
+          </div>
+          <div class="project-footer">
+            <a href="https://github.com/ahmed-hannan/SummersData" target="_blank" rel="noopener noreferrer" class="project-link-cta">
+              <span>View Repository</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </article>
+
+        <!-- 21. ahmed-hannan (Profile README) -->
+        <article class="project-card" data-search="ahmed-hannan profile readme github actions python svg stats">
+          <div>
+            <div class="project-card-header">
+              <span class="project-category-text">GitHub Profile &bull; Automation</span>
+              <div class="project-actions">
+                <a href="https://github.com/ahmed-hannan/ahmed-hannan" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="Profile Repo GitHub">
+                  <i class="fa-brands fa-github"></i>
+                </a>
+              </div>
+            </div>
+            <h3 class="project-title">
+              <a href="https://github.com/ahmed-hannan/ahmed-hannan" target="_blank" rel="noopener noreferrer">ahmed-hannan (Profile README)</a>
+            </h3>
+            <p class="project-description">
+              GitHub profile repository featuring custom SVG banners and scheduled GitHub Actions workflows that generate live GraphQL activity cards and contribution snakes.
+            </p>
+            <div class="project-tech-text">
+              <strong>Stack:</strong> Python, GitHub Actions, GraphQL API, SVG
+            </div>
+          </div>
+          <div class="project-footer">
+            <a href="https://github.com/ahmed-hannan/ahmed-hannan" target="_blank" rel="noopener noreferrer" class="project-link-cta">
+              <span>View Repository</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </article>
+
       </div>
 
-      <div style="margin-top: 3rem; text-align: center;">
+      <!-- Team & Private Systems (Excluded from 21 Public Owned Count) -->
+      <section style="margin-top: 4.5rem;">
+        <div style="margin-bottom: 1.75rem;">
+          <h2 class="section-title" style="font-size: 1.65rem;">Collaborations &amp; <span>Private Work</span></h2>
+          <p class="section-description" style="margin-left: 0; text-align: left;">
+            Selected team-owned open-source contributions and private production systems not counted in the <span class="live-repo-count">21</span> public personal repositories above.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Collaborator Repo: ParButterfly -->
+          <article class="project-card">
+            <div>
+              <div class="project-card-header">
+                <span class="project-category-text">Team Repo &bull; HPC &bull; OpenMP &bull; MPI</span>
+                <div class="project-actions">
+                  <a href="https://github.com/ahmedmurtazamalik/butterfly-parallelization" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="Butterfly Parallelization GitHub">
+                    <i class="fa-brands fa-github"></i>
+                  </a>
+                </div>
+              </div>
+              <h3 class="project-title">
+                <a href="https://github.com/ahmedmurtazamalik/butterfly-parallelization" target="_blank" rel="noopener noreferrer">ParButterfly: Bipartite Graph Motif Mining</a>
+              </h3>
+              <p class="project-description">
+                Serial, OpenMP, and MPI parallel counting of 4-vertex butterfly motifs on bipartite graphs with dataset generators and performance plots.
+              </p>
+              <div class="project-tech-text">
+                <strong>Stack:</strong> C++, OpenMP, MPI, Python, Graph Analytics
+              </div>
+            </div>
+            <div class="project-footer">
+              <a href="https://github.com/ahmedmurtazamalik/butterfly-parallelization" target="_blank" rel="noopener noreferrer" class="project-link-cta">
+                <span>View Team Repository</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- Private Repo: Enterprise Field Operations -->
+          <article class="project-card">
+            <div>
+              <div class="project-card-header">
+                <span class="project-category-text">Private Repo &bull; Enterprise Mobile</span>
+                <div class="project-actions">
+                  <span class="icon-btn" aria-label="Private Repository" title="Private Repository">
+                    <i class="fa-solid fa-lock"></i>
+                  </span>
+                </div>
+              </div>
+              <h3 class="project-title">
+                Enterprise Field Operations Platform
+              </h3>
+              <p class="project-description">
+                Offline-first mobile application in Flutter for field distribution logistics, order lifecycles, and inventory management with SQLite background reconciliation.
+              </p>
+              <div class="project-tech-text">
+                <strong>Stack:</strong> Flutter, SQLite, Dart, REST APIs, Offline Sync
+              </div>
+            </div>
+            <div class="project-footer">
+              <span class="project-link-cta" style="color: var(--text-muted); cursor: default;">
+                <i class="fa-solid fa-lock"></i>
+                <span>Private Source Repository</span>
+              </span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <div style="margin-top: 3rem; text-align: center; display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
         <a href="index.html#hero" class="btn btn-primary">
           <i class="fa-solid fa-arrow-left"></i>
           <span>Return to Homepage</span>
+        </a>
+        <a href="https://github.com/ahmed-hannan?tab=repositories" target="_blank" rel="noopener noreferrer" class="btn btn-outline-red">
+          <i class="fa-brands fa-github"></i>
+          <span>Browse on GitHub</span>
         </a>
       </div>
 
@@ -426,7 +801,7 @@
           <div class="footer-links-list">
             <a href="index.html#hero" class="footer-link">Home</a>
             <a href="index.html#projects" class="footer-link">Featured Projects</a>
-            <a href="projects.html" class="footer-link">All Projects (11)</a>
+            <a href="projects.html" class="footer-link">All Repositories (<span class="live-repo-count">21</span>)</a>
             <a href="index.html#experience" class="footer-link">Experience</a>
             <a href="index.html#skills" class="footer-link">Skills</a>
             <a href="index.html#cv" class="footer-link">CV</a>
